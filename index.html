@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: B1 Preliminary Listening Test 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.260.0/umd/lucide.min.js"></script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+        }
+        h1, h2, h3, .gamer-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Style the calendar icon to be white */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+        /* Custom input styles */
+        .cyber-input {
+            background-color: #1e293b;
+            border: 2px solid #3b82f6;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .cyber-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 10px #10b981;
+        }
+        .cyber-button {
+            transition: all 0.2s ease-in-out;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+        }
+        .cyber-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+        }
+        .cyber-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .option-btn {
+            border: 2px solid #3b82f6;
+            background-color: #1e293b;
+            color: white;
+            transition: all 0.2s;
+        }
+        .option-btn:hover:not(:disabled) {
+            background-color: #2563eb;
+        }
+        .option-btn.selected {
+            background-color: #3b82f6;
+            border-color: #60a5fa;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+        }
+        .locked-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            z-index: 10;
+            backdrop-filter: blur(2px);
+        }
+        
+        /* Audio player basic restyle */
+        audio {
+            border-radius: 90px;
+            width: 100%;
+            height: 45px;
+            background-color: #1e293b;
+        }
+        audio::-webkit-media-controls-panel {
+            background-color: #1e293b;
+        }
+        audio::-webkit-media-controls-play-button,
+        audio::-webkit-media-controls-mute-button {
+            background-color: #3b82f6;
+            border-radius: 50%;
+        }
+        audio::-webkit-media-controls-current-time-display,
+        audio::-webkit-media-controls-time-remaining-display {
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-slate-800 border-b border-blue-500 shadow-lg sticky top-0 z-50 p-4">
+        <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            <h1 class="text-xl md:text-2xl text-blue-400 font-bold gamer-font tracking-wide">
+                <i data-lucide="headphones" class="inline-block mr-2 text-green-400"></i>
+                Mr. Rocha’s English Class
+            </h1>
+            <div id="status-bar" class="hidden flex-wrap items-center gap-6 bg-slate-900 px-4 py-2 rounded-lg border border-slate-700">
+                <div class="flex items-center text-orange-400 font-bold">
+                    <i data-lucide="user" class="w-4 h-4 mr-2"></i>
+                    <span id="display-name">Student</span>
+                </div>
+                <div class="flex items-center text-green-400 font-bold">
+                    <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                    <span id="display-date">Date</span>
+                </div>
+                <div class="flex items-center text-red-400 font-bold text-lg gamer-font">
+                    <i data-lucide="timer" class="w-5 h-5 mr-2 animate-pulse"></i>
+                    <span id="timer-display">35:00</span>
+                </div>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div id="progress-container" class="max-w-5xl mx-auto mt-4 hidden">
+            <div class="w-full bg-slate-700 rounded-full h-3 mb-1">
+                <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-xs text-slate-400 text-right font-bold tracking-wider uppercase" id="progress-text">Part 1 / 4</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-5xl mx-auto p-4 md:p-6 lg:p-8">
+
+        <!-- INTRO SCREEN -->
+        <section id="section-intro" class="flex flex-col items-center justify-center min-h-[60vh] animate-fade-in">
+            <div class="bg-slate-800 p-8 rounded-2xl border-2 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.3)] w-full max-w-md text-center">
+                <i data-lucide="gamepad-2" class="w-16 h-16 mx-auto text-blue-400 mb-4"></i>
+                <h2 class="text-3xl text-white mb-2 uppercase tracking-widest">Listening Test 1</h2>
+                <p class="text-slate-400 mb-6 font-semibold">B1 Preliminary Level Challenge</p>
+                
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-sm font-bold text-blue-300 mb-1" for="student-name">PLAYER NAME</label>
+                        <input type="text" id="student-name" class="cyber-input w-full p-3 rounded-lg text-lg" placeholder="Enter your name...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-blue-300 mb-1" for="test-date">DATE</label>
+                        <input type="date" id="test-date" class="cyber-input w-full p-3 rounded-lg text-lg">
+                    </div>
+                </div>
+
+                <button onclick="startTest()" class="cyber-button mt-8 w-full bg-green-500 hover:bg-green-400 text-white p-4 rounded-lg text-xl">
+                    <i data-lucide="play" class="inline-block mr-2 w-6 h-6"></i> START CHALLENGE
+                </button>
+            </div>
+        </section>
+
+        <!-- PART 1 -->
+        <section id="section-part1" class="hidden test-section relative">
+            <div class="flex justify-between items-end mb-6 border-b border-slate-700 pb-4">
+                <div>
+                    <h2 class="text-3xl text-blue-400 mb-2">Part 1</h2>
+                    <p class="text-slate-300 font-semibold text-lg">Questions 1-7</p>
+                    <p class="text-slate-400 text-sm mt-1">For each question, choose the correct answer. Select A, B, or C.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl mb-6 shadow-md border border-slate-700">
+                <p class="text-sm text-green-400 mb-2 font-bold"><i data-lucide="volume-2" class="inline w-4 h-4 mr-1"></i> Audio Track 1</p>
+                <audio controls src="audio1.mp3">Your browser does not support the audio element.</audio>
+            </div>
+
+            <div id="part1-questions" class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                <!-- Lock Overlay -->
+                <div id="lock-part1" class="locked-overlay hidden">
+                    <div class="text-center text-white bg-slate-800 p-4 rounded-xl border-2 border-slate-500 shadow-xl">
+                        <i data-lucide="lock" class="w-12 h-12 mx-auto text-orange-400 mb-2"></i>
+                        <p class="font-bold text-xl">Answers Locked</p>
+                    </div>
+                </div>
+
+                <!-- Q1 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">1.</span> What has the woman left behind?</h3>
+                    <img src="image1.jpg" alt="Question 1 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image1.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(1, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(1, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(1, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">2.</span> Which T-shirt does the boy want?</h3>
+                    <img src="image2.jpg" alt="Question 2 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image2.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(2, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(2, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(2, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">3.</span> How did the woman book tickets for the show?</h3>
+                    <img src="image3.jpg" alt="Question 3 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image3.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(3, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(3, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(3, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">4.</span> Why is the train to Histon delayed?</h3>
+                    <img src="image4.jpg" alt="Question 4 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image4.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(4, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(4, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(4, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">5.</span> Where are the tourists most likely to see a tiger?</h3>
+                    <img src="image5.jpg" alt="Question 5 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image5.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(5, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(5, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(5, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">6.</span> Which film will they go and see?</h3>
+                    <img src="image6.jpg" alt="Question 6 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image6.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(6, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(6, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(6, 'C', this)">C</button>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-3"><span class="text-blue-400 mr-2">7.</span> How did the man travel to work?</h3>
+                    <img src="image7.jpg" alt="Question 7 Image" class="w-full h-64 object-contain rounded-lg mb-4" onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<div class=\'w-full h-64 bg-slate-700 flex items-center justify-center rounded-lg mb-4 text-slate-500\'><i data-lucide=\'image\' class=\'w-8 h-8\'></i><span class=\'ml-2\'>image7.jpg</span></div>')">
+                    <div class="flex gap-2 justify-center">
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(7, 'A', this)">A</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(7, 'B', this)">B</button>
+                        <button class="option-btn flex-1 py-3 rounded-lg text-xl font-bold" onclick="selectMCQ(7, 'C', this)">C</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-between">
+                <button class="cyber-button bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg hidden" id="btn-back-1"><i data-lucide="arrow-left" class="inline w-5 h-5 mr-1"></i> Back</button>
+                <div class="flex-grow flex justify-center">
+                    <button onclick="lockAnswers(1)" id="check-btn-1" class="cyber-button bg-orange-500 hover:bg-orange-400 px-8 py-3 rounded-lg text-white">
+                        <i data-lucide="check-square" class="inline w-5 h-5 mr-1"></i> Check Answers (Lock)
+                    </button>
+                </div>
+                <button onclick="nav(2)" class="cyber-button bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg">Next <i data-lucide="arrow-right" class="inline w-5 h-5 ml-1"></i></button>
+            </div>
+        </section>
+
+        <!-- PART 2 -->
+        <section id="section-part2" class="hidden test-section relative">
+            <div class="flex justify-between items-end mb-6 border-b border-slate-700 pb-4">
+                <div>
+                    <h2 class="text-3xl text-blue-400 mb-2">Part 2</h2>
+                    <p class="text-slate-300 font-semibold text-lg">Questions 8-13</p>
+                    <p class="text-slate-400 text-sm mt-1">For each question, choose the correct answer.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl mb-6 shadow-md border border-slate-700">
+                <p class="text-sm text-green-400 mb-2 font-bold"><i data-lucide="volume-2" class="inline w-4 h-4 mr-1"></i> Audio Track 2</p>
+                <audio controls src="audio2.mp3">Your browser does not support the audio element.</audio>
+            </div>
+
+            <div id="part2-questions" class="space-y-6 relative">
+                <!-- Lock Overlay -->
+                <div id="lock-part2" class="locked-overlay hidden">
+                    <div class="text-center text-white bg-slate-800 p-4 rounded-xl border-2 border-slate-500 shadow-xl">
+                        <i data-lucide="lock" class="w-12 h-12 mx-auto text-orange-400 mb-2"></i>
+                        <p class="font-bold text-xl">Answers Locked</p>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear a husband and wife talking about keeping fit and healthy.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">8.</span> What do they both agree to change?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(8, 'A', this)">A. their sleep routines</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(8, 'B', this)">B. their eating habits</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(8, 'C', this)">C. their exercise programmes</button>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear two friends talking about the woman's work.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">9.</span> How does the woman feel?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(9, 'A', this)">A. She's pleased to have a new boss.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(9, 'B', this)">B. She's excited about some recent changes.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(9, 'C', this)">C. She's more positive than she was before.</button>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear a man telling a friend about his holiday.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">10.</span> How did the man feel when he visited some ancient ruins?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(10, 'A', this)">A. surprised not to be able to climb them</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(10, 'B', this)">B. disappointed by their location</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(10, 'C', this)">C. impressed by their size</button>
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear two friends talking about doing a foreign language course.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">11.</span> What do they agree about?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(11, 'A', this)">A. which level of course to take</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(11, 'B', this)">B. where to take the course</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(11, 'C', this)">C. how long the course should be</button>
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear two people talking about a music festival they're organising.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">12.</span> They're both worried about</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(12, 'A', this)">A. how good the music will be.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(12, 'B', this)">B. how many people will attend.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(12, 'C', this)">C. how suitable the weather will be.</button>
+                    </div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <p class="text-slate-400 italic mb-2">You will hear two friends discussing an article about air pollution.</p>
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">13.</span> The woman is</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(13, 'A', this)">A. surprised by some new information.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(13, 'B', this)">B. annoyed by the writer's attitude.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(13, 'C', this)">C. confused by all the details.</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-between">
+                <button onclick="nav(1)" class="cyber-button bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg"><i data-lucide="arrow-left" class="inline w-5 h-5 mr-1"></i> Back</button>
+                <div class="flex-grow flex justify-center">
+                    <button onclick="lockAnswers(2)" id="check-btn-2" class="cyber-button bg-orange-500 hover:bg-orange-400 px-8 py-3 rounded-lg text-white">
+                        <i data-lucide="check-square" class="inline w-5 h-5 mr-1"></i> Check Answers (Lock)
+                    </button>
+                </div>
+                <button onclick="nav(3)" class="cyber-button bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg">Next <i data-lucide="arrow-right" class="inline w-5 h-5 ml-1"></i></button>
+            </div>
+        </section>
+
+        <!-- PART 3 -->
+        <section id="section-part3" class="hidden test-section relative">
+            <div class="flex justify-between items-end mb-6 border-b border-slate-700 pb-4">
+                <div>
+                    <h2 class="text-3xl text-blue-400 mb-2">Part 3</h2>
+                    <p class="text-slate-300 font-semibold text-lg">Questions 14-19</p>
+                    <p class="text-slate-400 text-sm mt-1">For each question, write the correct answer in the gap.<br>Write one or two words or a number or a date or a time.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl mb-6 shadow-md border border-slate-700">
+                <p class="text-sm text-green-400 mb-2 font-bold"><i data-lucide="volume-2" class="inline w-4 h-4 mr-1"></i> Audio Track 3</p>
+                <audio controls src="audio3.mp3">Your browser does not support the audio element.</audio>
+            </div>
+
+            <div id="part3-questions" class="bg-slate-800 p-6 md:p-10 rounded-xl border border-slate-700 relative">
+                <!-- Lock Overlay -->
+                <div id="lock-part3" class="locked-overlay hidden">
+                    <div class="text-center text-white bg-slate-800 p-4 rounded-xl border-2 border-slate-500 shadow-xl">
+                        <i data-lucide="lock" class="w-12 h-12 mx-auto text-orange-400 mb-2"></i>
+                        <p class="font-bold text-xl">Answers Locked</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-400 italic mb-6">You will hear a woman talking to some cyclists about a group bike ride.</p>
+                
+                <h3 class="text-2xl font-bold mb-8 text-center text-blue-300 tracking-wide uppercase">Group bike ride</h3>
+
+                <div class="space-y-8 text-lg md:text-xl leading-relaxed">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>The group bike ride will be on</span>
+                        <span class="text-blue-400 font-bold mr-1">(14)</span>
+                        <input type="text" id="q14" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(14, this.value)">
+                        <span>next week.</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>The length of the bike ride will be</span>
+                        <span class="text-blue-400 font-bold mr-1">(15)</span>
+                        <input type="text" id="q15" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(15, this.value)">
+                        <span>.</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>The bike ride will begin from</span>
+                        <span class="text-blue-400 font-bold mr-1">(16)</span>
+                        <input type="text" id="q16" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(16, this.value)">
+                        <span>Bridge.</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>The cyclists will stop beside the</span>
+                        <span class="text-blue-400 font-bold mr-1">(17)</span>
+                        <input type="text" id="q17" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(17, this.value)">
+                        <span>to rest and eat something.</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>Riders can buy</span>
+                        <span class="text-blue-400 font-bold mr-1">(18)</span>
+                        <input type="text" id="q18" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(18, this.value)">
+                        <span>at a shop during the ride.</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span>The cyclists must wear</span>
+                        <span class="text-blue-400 font-bold mr-1">(19)</span>
+                        <input type="text" id="q19" class="cyber-input px-3 py-1 rounded w-48 text-center" oninput="saveTextAnswer(19, this.value)">
+                        <span>.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-between">
+                <button onclick="nav(2)" class="cyber-button bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg"><i data-lucide="arrow-left" class="inline w-5 h-5 mr-1"></i> Back</button>
+                <div class="flex-grow flex justify-center">
+                    <button onclick="lockAnswers(3)" id="check-btn-3" class="cyber-button bg-orange-500 hover:bg-orange-400 px-8 py-3 rounded-lg text-white">
+                        <i data-lucide="check-square" class="inline w-5 h-5 mr-1"></i> Check Answers (Lock)
+                    </button>
+                </div>
+                <button onclick="nav(4)" class="cyber-button bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg">Next <i data-lucide="arrow-right" class="inline w-5 h-5 ml-1"></i></button>
+            </div>
+        </section>
+
+        <!-- PART 4 -->
+        <section id="section-part4" class="hidden test-section relative">
+            <div class="flex justify-between items-end mb-6 border-b border-slate-700 pb-4">
+                <div>
+                    <h2 class="text-3xl text-blue-400 mb-2">Part 4</h2>
+                    <p class="text-slate-300 font-semibold text-lg">Questions 20-25</p>
+                    <p class="text-slate-400 text-sm mt-1">For each question, choose the correct answer.</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl mb-6 shadow-md border border-slate-700">
+                <p class="text-sm text-green-400 mb-2 font-bold"><i data-lucide="volume-2" class="inline w-4 h-4 mr-1"></i> Audio Track 4</p>
+                <audio controls src="audio4.mp3">Your browser does not support the audio element.</audio>
+            </div>
+            
+            <p class="text-slate-400 italic mb-6">You will hear an interview with a wildlife photographer called James Thomson who has won a photography competition.</p>
+
+            <div id="part4-questions" class="space-y-6 relative">
+                <!-- Lock Overlay -->
+                <div id="lock-part4" class="locked-overlay hidden">
+                    <div class="text-center text-white bg-slate-800 p-4 rounded-xl border-2 border-slate-500 shadow-xl">
+                        <i data-lucide="lock" class="w-12 h-12 mx-auto text-orange-400 mb-2"></i>
+                        <p class="font-bold text-xl">Answers Locked</p>
+                    </div>
+                </div>
+
+                <!-- Q20 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">20.</span> What made James become interested in photography?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(20, 'A', this)">A. receiving a camera as a gift</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(20, 'B', this)">B. seeing his mother taking photographs</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(20, 'C', this)">C. attending a photography exhibition</button>
+                    </div>
+                </div>
+
+                <!-- Q21 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">21.</span> What does James say about the park where he took his prize-winning photo?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(21, 'A', this)">A. He had taken photos in it before.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(21, 'B', this)">B. Someone he knew recommended it to him.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(21, 'C', this)">C. It's always been well known for its natural beauty.</button>
+                    </div>
+                </div>
+
+                <!-- Q22 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">22.</span> After winning the competition, James felt</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(22, 'A', this)">A. keen to tell his parents about his achievement.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(22, 'B', this)">B. pleased to meet a famous photographer.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(22, 'C', this)">C. surprised because he hadn't won in previous competitions.</button>
+                    </div>
+                </div>
+
+                <!-- Q23 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">23.</span> In James' opinion, what is most important for a good photograph?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(23, 'A', this)">A. It needs plenty of planning.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(23, 'B', this)">B. It must be beautiful to look at.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(23, 'C', this)">C. It teaches people something new.</button>
+                    </div>
+                </div>
+
+                <!-- Q24 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">24.</span> James thinks that photography is a good hobby because</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(24, 'A', this)">A. it involves travelling to interesting places.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(24, 'B', this)">B. it can become a successful career.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(24, 'C', this)">C. it's a great social activity.</button>
+                    </div>
+                </div>
+
+                <!-- Q25 -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 hover:border-blue-500 transition-colors">
+                    <h3 class="text-lg font-bold mb-4"><span class="text-blue-400 mr-2">25.</span> What advice does James have for other photographers?</h3>
+                    <div class="flex flex-col gap-3">
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(25, 'A', this)">A. Spend a lot of time taking pictures.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(25, 'B', this)">B. Do a course to get the right skills.</button>
+                        <button class="option-btn text-left px-5 py-3 rounded-lg text-md font-semibold" onclick="selectMCQ(25, 'C', this)">C. Get the best equipment possible.</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-between">
+                <button onclick="nav(3)" class="cyber-button bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg"><i data-lucide="arrow-left" class="inline w-5 h-5 mr-1"></i> Back</button>
+                <div class="flex-grow flex justify-center gap-4">
+                    <button onclick="lockAnswers(4)" id="check-btn-4" class="cyber-button bg-orange-500 hover:bg-orange-400 px-8 py-3 rounded-lg text-white">
+                        <i data-lucide="check-square" class="inline w-5 h-5 mr-1"></i> Check Answers (Lock)
+                    </button>
+                </div>
+                <button onclick="submitTest()" class="cyber-button bg-green-500 hover:bg-green-400 px-8 py-3 rounded-lg text-white shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+                    <i data-lucide="flag" class="inline w-5 h-5 mr-1"></i> SUBMIT MISSION
+                </button>
+            </div>
+        </section>
+
+        <!-- RESULTS SCREEN -->
+        <section id="section-results" class="hidden test-section animate-fade-in relative">
+            <div class="bg-slate-800 border-2 border-green-500 rounded-2xl p-6 md:p-10 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+                <div class="text-center border-b border-slate-700 pb-8 mb-8">
+                    <h2 class="text-4xl text-green-400 font-bold gamer-font mb-4">MISSION COMPLETE</h2>
+                    <p class="text-xl text-slate-300">Great job, <span id="res-name" class="font-bold text-white"></span>!</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-6 mt-8">
+                        <div class="bg-slate-900 border border-slate-600 rounded-xl p-6 min-w-[200px]">
+                            <p class="text-sm text-slate-400 font-bold uppercase tracking-widest mb-1">Total Score</p>
+                            <p class="text-5xl font-bold text-white"><span id="res-score">0</span><span class="text-2xl text-slate-500">/25</span></p>
+                            <p class="text-lg text-blue-400 mt-2 font-bold" id="res-percent">0%</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-600 rounded-xl p-6 min-w-[200px]">
+                            <p class="text-sm text-slate-400 font-bold uppercase tracking-widest mb-1">CEFR Level</p>
+                            <p class="text-5xl font-bold text-orange-400 gamer-font" id="res-cefr">A2</p>
+                            <p class="text-sm text-slate-400 mt-2">Estimated Proficiency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-6 flex items-center"><i data-lucide="activity" class="mr-3"></i> Detailed Feedback & Analysis</h3>
+                    <div class="bg-slate-900 rounded-xl p-6 border border-slate-700">
+                        <ul id="feedback-list" class="space-y-3 text-slate-300 text-lg">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-2xl font-bold text-blue-400 mb-6 flex items-center"><i data-lucide="list-checks" class="mr-3"></i> Answer Review</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left bg-slate-900 rounded-xl overflow-hidden border border-slate-700">
+                            <thead class="bg-slate-800 text-blue-300 border-b border-slate-700 uppercase text-sm tracking-wider">
+                                <tr>
+                                    <th class="p-4 w-20">Q#</th>
+                                    <th class="p-4">Your Answer</th>
+                                    <th class="p-4 w-24 text-center">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="review-table-body" class="divide-y divide-slate-800">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="resetTest()" class="cyber-button bg-blue-600 hover:bg-blue-500 px-8 py-4 rounded-lg text-white text-xl shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                        <i data-lucide="rotate-ccw" class="inline w-6 h-6 mr-2"></i> DO THE ACTIVITY AGAIN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 py-6 text-center text-slate-500 text-sm mt-auto border-t border-slate-800">
+        <p>&copy; 2026 Mr. Rocha's English Class. Interactive B1 Preliminary Test.</p>
+    </footer>
+
+    <script>
+        function initLucide() {
+            if (typeof window.lucide !== 'undefined') {
+                window.lucide.createIcons();
+            } else {
+                setTimeout(initLucide, 100);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initLucide);
+        initLucide();
+
+        // Answer Key
+        const answerKey = {
+            1: 'C', 2: 'C', 3: 'A', 4: 'B', 5: 'B', 6: 'A', 7: 'C',
+            8: 'B', 9: 'C', 10: 'C', 11: 'A', 12: 'B', 13: 'A',
+            14: ['sunday'],
+            15: ['21 km', '21 kilometres', '21 kilometre', '21 kilometers', '21 kilometer'],
+            16: ['skerten'],
+            17: ['castle'],
+            18: ['cake', 'cakes', 'a cake', 'some cakes', 'some cake'],
+            19: ['gloves', 'some gloves'],
+            20: 'A', 21: 'A', 22: 'B', 23: 'C', 24: 'C', 25: 'A'
+        };
+
+        // State variables
+        let studentName = '';
+        let testDate = '';
+        let currentPart = 0;
+        let answers = {};
+        let isLocked = { 1: false, 2: false, 3: false, 4: false };
+        let timerInterval;
+        let timeLeft = 35 * 60; // 35 minutes
+
+        function startTest() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const dateInput = document.getElementById('test-date').value;
+
+            if (!nameInput) {
+                alert("Please enter your Player Name!");
+                return;
+            }
+            if (!dateInput) {
+                alert("Please select a Date!");
+                return;
+            }
+
+            studentName = nameInput;
+            testDate = dateInput;
+
+            document.getElementById('display-name').innerText = studentName;
+            document.getElementById('display-date').innerText = testDate;
+            
+            document.getElementById('section-intro').classList.add('hidden');
+            document.getElementById('status-bar').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            
+            startTimer();
+            nav(1);
+        }
+
+        function nav(partNum) {
+            // Hide all sections
+            document.querySelectorAll('.test-section').forEach(el => el.classList.add('hidden'));
+            
+            // Show requested section
+            if(partNum >= 1 && partNum <= 4) {
+                document.getElementById(`section-part${partNum}`).classList.remove('hidden');
+                document.getElementById('progress-bar').style.width = `${(partNum / 4) * 100}%`;
+                document.getElementById('progress-text').innerText = `Part ${partNum} / 4`;
+            } else if (partNum === 5) {
+                document.getElementById('section-results').classList.remove('hidden');
+                document.getElementById('progress-container').classList.add('hidden');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        function selectMCQ(qNum, option, btnElement) {
+            if(isLocked[getPartFromQuestion(qNum)]) return;
+
+            answers[qNum] = option;
+            
+            // visually update
+            const parent = btnElement.parentElement;
+            parent.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            btnElement.classList.add('selected');
+        }
+
+        function saveTextAnswer(qNum, val) {
+            if(isLocked[3]) return;
+            answers[qNum] = val.trim();
+        }
+
+        function getPartFromQuestion(qNum) {
+            if(qNum <= 7) return 1;
+            if(qNum <= 13) return 2;
+            if(qNum <= 19) return 3;
+            return 4;
+        }
+
+        function lockAnswers(partNum) {
+            isLocked[partNum] = true;
+            document.getElementById(`lock-part${partNum}`).classList.remove('hidden');
+            document.getElementById(`check-btn-${partNum}`).disabled = true;
+            document.getElementById(`check-btn-${partNum}`).innerHTML = '<i data-lucide="lock" class="inline w-5 h-5 mr-1"></i> Locked';
+            initLucide();
+            
+            // Disable inputs in part 3 if applicable
+            if(partNum === 3) {
+                for(let i=14; i<=19; i++) {
+                    let el = document.getElementById(`q${i}`);
+                    if(el) el.disabled = true;
+                }
+            }
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time's up! Automatically submitting your mission.");
+                    submitTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+            if(timeLeft < 300) {
+                document.getElementById('timer-display').classList.add('text-red-500', 'animate-pulse');
+            }
+        }
+
+        function checkCorrectness(qNum, userAns) {
+            if (!userAns) return false;
+            if (qNum >= 14 && qNum <= 19) {
+                // array of acceptable answers
+                return answerKey[qNum].includes(userAns.toLowerCase().trim());
+            } else {
+                return answerKey[qNum] === userAns;
+            }
+        }
+
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Lock everything just in case
+            [1, 2, 3, 4].forEach(p => lockAnswers(p));
+            
+            let score = 0;
+            let partScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            
+            const tbody = document.getElementById('review-table-body');
+            tbody.innerHTML = '';
+
+            for (let i = 1; i <= 25; i++) {
+                const isCorrect = checkCorrectness(i, answers[i]);
+                if (isCorrect) {
+                    score++;
+                    partScores[getPartFromQuestion(i)]++;
+                }
+
+                // Populate Review Table
+                const tr = document.createElement('tr');
+                const ansDisp = answers[i] ? answers[i] : '<span class="text-slate-500 italic">No answer</span>';
+                const statusHtml = isCorrect 
+                    ? '<span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-md font-bold flex items-center justify-center"><i data-lucide="check-circle" class="w-4 h-4 mr-1"></i> Correct</span>'
+                    : '<span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-md font-bold flex items-center justify-center"><i data-lucide="x-circle" class="w-4 h-4 mr-1"></i> Incorrect</span>';
+                
+                tr.innerHTML = `
+                    <td class="p-4 font-bold text-slate-300 border-r border-slate-800">${i}</td>
+                    <td class="p-4 text-white">${ansDisp}</td>
+                    <td class="p-4">${statusHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+
+            const percentage = Math.round((score / 25) * 100);
+            document.getElementById('res-score').innerText = score;
+            document.getElementById('res-percent').innerText = `${percentage}% Correct`;
+            document.getElementById('res-name').innerText = studentName;
+
+            // CEFR Logic mapped for B1 Preliminary
+            let cefr = "A2-";
+            if (percentage >= 90) cefr = "B2-";
+            else if (percentage >= 75) cefr = "B1+";
+            else if (percentage >= 60) cefr = "B1";
+            else if (percentage >= 40) cefr = "A2+";
+            else cefr = "A2-";
+
+            let colorClass = "text-orange-400";
+            if(cefr.includes("B2")) colorClass = "text-purple-400";
+            else if(cefr.includes("B1")) colorClass = "text-green-400";
+            else if(cefr.includes("A2")) colorClass = "text-red-400";
+
+            document.getElementById('res-cefr').innerText = cefr;
+            document.getElementById('res-cefr').className = `text-5xl font-bold gamer-font ${colorClass}`;
+
+            // Generate 8 Feedback Sentences
+            const feedbackList = document.getElementById('feedback-list');
+            feedbackList.innerHTML = '';
+            
+            let sentences = [];
+            
+            // S1: Welcome
+            sentences.push(`<span class="text-blue-400 font-bold">1.</span> Great effort taking on the challenge today, ${studentName}!`);
+            
+            // S2: General
+            if (percentage >= 75) sentences.push(`<span class="text-green-400 font-bold">2.</span> Your overall performance was outstanding.`);
+            else if (percentage >= 50) sentences.push(`<span class="text-orange-400 font-bold">2.</span> You did well, but there is still room for targeted improvement.`);
+            else sentences.push(`<span class="text-red-400 font-bold">2.</span> Keep practicing; consistent exposure to spoken English will raise your score.`);
+
+            // S3: Part 1
+            if(partScores[1] >= 5) sentences.push(`<span class="text-blue-400 font-bold">3.</span> Part 1: You easily understood short conversations and connected them to visuals (${partScores[1]}/7).`);
+            else sentences.push(`<span class="text-blue-400 font-bold">3.</span> Part 1: Focus on listening for specific details rather than just general meaning when looking at pictures (${partScores[1]}/7).`);
+
+            // S4: Part 2
+            if(partScores[2] >= 4) sentences.push(`<span class="text-blue-400 font-bold">4.</span> Part 2: You showed a strong ability to identify people's attitudes and opinions (${partScores[2]}/6).`);
+            else sentences.push(`<span class="text-blue-400 font-bold">4.</span> Part 2: Try to pay closer attention to how speakers express their feelings or opinions (${partScores[2]}/6).`);
+
+            // S5: Part 3
+            if(partScores[3] >= 4) sentences.push(`<span class="text-blue-400 font-bold">5.</span> Part 3: Excellent job catching specific details like dates, places, and spelling (${partScores[3]}/6).`);
+            else sentences.push(`<span class="text-blue-400 font-bold">5.</span> Part 3: Spelling and noting exact numbers/words under pressure needs more practice (${partScores[3]}/6).`);
+
+            // S6: Part 4
+            if(partScores[4] >= 4) sentences.push(`<span class="text-blue-400 font-bold">6.</span> Part 4: You handled the longer interview format very well, tracking the speaker's points (${partScores[4]}/6).`);
+            else sentences.push(`<span class="text-blue-400 font-bold">6.</span> Part 4: For longer interviews, try to anticipate the speaker's point based on the question prompt (${partScores[4]}/6).`);
+
+            // S7: CEFR Meaning
+            sentences.push(`<span class="text-blue-400 font-bold">7.</span> Your current CEFR estimate is ${cefr}, indicating your ability to understand everyday English.`);
+            
+            // S8: Next step
+            sentences.push(`<span class="text-blue-400 font-bold">8.</span> Recommendation: Review the answers below carefully and listen to the audio tracks again to spot your mistakes!`);
+
+            sentences.forEach(s => {
+                let li = document.createElement('li');
+                li.innerHTML = s;
+                li.className = "flex items-start gap-2 bg-slate-800 p-3 rounded-lg";
+                feedbackList.appendChild(li);
+            });
+
+            initLucide();
+            nav(5); // Show Results
+        }
+
+        function resetTest() {
+            answers = {};
+            isLocked = { 1: false, 2: false, 3: false, 4: false };
+            timeLeft = 35 * 60;
+            clearInterval(timerInterval);
+            
+            // Reset UI components
+            document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                if(input.id.startsWith('q')) {
+                    input.value = '';
+                    input.disabled = false;
+                }
+            });
+            
+            document.querySelectorAll('.locked-overlay').forEach(el => el.classList.add('hidden'));
+            
+            for(let i=1; i<=4; i++) {
+                let btn = document.getElementById(`check-btn-${i}`);
+                if(btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i data-lucide="check-square" class="inline w-5 h-5 mr-1"></i> Check Answers (Lock)';
+                }
+            }
+
+            document.getElementById('timer-display').classList.remove('text-red-500', 'animate-pulse');
+            
+            startTimer();
+            nav(1);
+            initLucide();
+        }
+
+    </script>
+</body>
+</html>
